@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Videos - Vincent Pattimandram</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f8f8f8;
+            padding-top: 100px;
+        }
+        #quote {
+            font-style: italic;
+            font-size: 22px;
+            color: #005b96;
+            margin-bottom: 30px;
+        }
+        .redirect-message {
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Vincent Pattimandram</h1>
+
+    <!-- Motivational Quote -->
+    <p id="quote">Loading a motivational quote...</p>
+
+    <!-- Redirect Message -->
+    <p class="redirect-message">You will be redirected to the YouTube channel shortly...</p>
+
+    <script>
+        // ---------------- Random Motivational Quotes ----------------
+        const quotes = [
+            "Believe in yourself!",
+            "Every step counts!",
+            "Motivation comes from action!",
+            "Dream big and work hard!",
+            "Success starts with determination!",
+            "Your future is created by what you do today!",
+            "Push yourself, because no one else will!"
+        ];
+
+        function generateQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            document.getElementById("quote").innerText = quotes[randomIndex];
+        }
+
+        // Generate a quote immediately
+        generateQuote();
+
+        // Optional: Refresh quote every 5 seconds before redirect
+        const quoteInterval = setInterval(generateQuote, 5000);
+
+        // ---------------- Redirect to YouTube ----------------
+        setTimeout(function() {
+            clearInterval(quoteInterval); // Stop changing quotes
+            window.location.href = "https://www.youtube.com/@vincentpattimandram4541";
+        }, 7000); // Redirect after 7 seconds
+    </script>
+</body>
+</html>
+
+

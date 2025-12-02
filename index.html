@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vincent Pattimandram - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+
+        header {
+            background-color: #005b96;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('hero-bg.jpg') center/cover no-repeat;
+            padding: 80px 20px; /* Adjust top & bottom padding instead of fixed height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 6px #000;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-top: 15px;
+        }
+
+        /* YouTube Section */
+        .youtube-section {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .youtube-logo {
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .youtube-logo:hover {
+            transform: scale(1.1);
+        }
+
+        /* Categories Section */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .category-btn {
+            background-color: #005b96;
+            color: white;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category-btn:hover {
+            background-color: #03396c;
+        }
+
+        /* Motivational Quote Section */
+        .quote-section {
+            text-align: center;
+            margin: 50px 20px;
+            font-style: italic;
+            font-size: 24px;
+            color: #005b96;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #03396c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Vincent Pattimandram</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="videos.html">Videos</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h2>Welcome to the Official Website</h2>
+        <p>Inspiring minds, motivating lives</p>
+    </div>
+
+    <!-- YouTube Channel Section -->
+    <div class="youtube-section">
+        <h2>Watch all videos on YouTube</h2>
+        <a href="https://www.youtube.com/@vincentpattimandram4541" target="_blank">
+            <img src="youtube-logo.jpg" alt="YouTube Channel Logo" class="youtube-logo">
+        </a>
+        <p style="margin-top:20px; font-size:18px; max-width:700px; margin-left:auto; margin-right:auto;">
+            Explore all motivational speeches and inspiring videos by Sir Vincent Pattimandram on his official YouTube channel. Learn, get inspired, and stay motivated!
+        </p>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="categories">
+        <button class="category-btn" onclick="window.open('https://www.youtube.com/@vincentpattimandram4541/shorts','_blank')">Shorts</button>
+        <button class="category-btn" onclick="window.open('https://www.youtube.com/@vincentpattimandram4541/live','_blank')">Live</button>
+        <button class="category-btn" onclick="window.open('https://www.youtube.com/@vincentpattimandram4541/playlists','_blank')">Playlists</button>
+    </div>
+
+    <!-- Motivational Quote Section -->
+    <div class="quote-section" id="quote">
+        Loading motivational quote...
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Vincent Pattimandram | All rights reserved
+    </footer>
+
+    <script>
+        // ---------------- Random Motivational Quotes ----------------
+        const quotes = [
+            "Believe in yourself!",
+            "Every step counts!",
+            "Motivation comes from action!",
+            "Dream big and work hard!",
+            "Success starts with determination!",
+            "Your future is created by what you do today!",
+            "Push yourself, because no one else will!"
+        ];
+
+        function generateQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            document.getElementById("quote").innerText = quotes[randomIndex];
+        }
+
+        // Generate a new quote every 10 seconds
+        window.onload = function() {
+            generateQuote();
+            setInterval(generateQuote, 10000);
+        };
+    </script>
+</body>
+</html>
